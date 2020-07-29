@@ -164,3 +164,4 @@ Below are the values are reffered from [oRTB document](https://www.iab.com/wp-co
 | 4 | ORMMA |
 | 5 | MRAID-2 |
 | 6 | MRAID-3 |
+| 7 | VIEWABITY MEASUREMENT |
