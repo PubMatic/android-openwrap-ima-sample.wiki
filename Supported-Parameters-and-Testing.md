@@ -18,7 +18,7 @@ The CCPA string lets publishers comply with the [California Consumer Privacy Act
 POWConfiguration.getInstance().setCCPAString(<#CCPAString#>);
 ```
 ### Manage Advertisement Identifier
-The Advertising Identifier (IDFA) lets your app receive targeted ads with higher relevancy for its users, and greater monetization for you. You can check [The Apple Developer Program License Agreement](https://download.developer.apple.com/Documentation/License_Agreements__Apple_Developer_Program/Apple_Developer_Program_License_Agreement_20181019.pdf)
+The Advertising Identifier (IDFA) lets your app receive targeted ads with higher relevancy for its users, and greater monetization for you. 
 The majority of the DSPs process only raw advertising IDs. As such, you'll achieve the best monetization by sending raw advertising IDs. If security requirements prohibit using the advertising ID in raw format, you can apply SHA1 or MD5 hashing to the advertising ID as shown in the following example. By default, it is sent in raw format.
 ```
 POWConfiguration.getInstance().setHashTypeForAdvertisingId(<HashType>);
