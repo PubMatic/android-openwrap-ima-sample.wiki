@@ -63,7 +63,7 @@ Pass the bidder specific custom parameters in the form of a JSONObject. The JSON
 Please check the example below:
 ```java
 // Create ad request
-POWAdRequest *adRequest = ...;
+POWAdRequest adRequest = ...;
 
 // Set bidder specific custom key-values. For example:
 JSONObject customJSON;
