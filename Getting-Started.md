@@ -25,7 +25,7 @@ Please work with your PubMatic contact to complete this step.
 2. Open the project in Android Studio and run the application.
 
 Note: You can reuse the [OpenWrap Module](https://github.com/PubMatic/android-openwrap-ima-sample/tree/master/SampleApp/openwrap) in your application from this source code. This module uses the [OpenWrap Video API](https://community.pubmatic.com/display/OP/OpenWrap+for+Video) to fetch video ads from Open wrap server.
-(TODO: Update the link with master's repo once this doc is published in github.)
+
 
 ## External dependency
 
