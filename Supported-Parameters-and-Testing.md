@@ -1,5 +1,5 @@
 
-OpenWrap module provides various fields and methods to pass information such as demographics, custom key-value pairs and privacy compliance related parameters like CCPA, GDPR etc. The following sections provide the information required to pass additional parameters or configure settings.
+OpenWrap module provides various fields and methods to pass information such as demographics, custom key-value pairs, and privacy compliance related parameters like CCPA, GDPR, etc. The following sections provide the information required to pass additional parameters or configure settings.
 
 ### Pass GDPR and GDPR consent
 The following code samples help ensure that your ads comply with the General Data Protection Regulation (GDPR). 
@@ -95,7 +95,7 @@ userInfo.setGender(POWUserInfo.Gender.MALE);
 userInfo.setBirthYear(1995);
 // User's location coordinates
 userInfo.setLocation(new POWLocation(POWLocation.Source.GPS, 74.58d, 63.87d));
-or
+// or
 userInfo.setLocation(new POWLocation(<android.location.Location>));
 // Set user info to be used for ad requests
 POWConfiguration.getInstance().setUserInfo(userInfo);
@@ -105,7 +105,7 @@ To pass extra key-value pairs in OpenWrap request. Please use the only keys ment
 
 | Key name | Meaning |
 |----------|---------|
-| pwtplbk | PlaybackMethod. a) Vpmute=1 & vpa=0, ortb playback=2,6  b) Vpmute=0 & vpa=1, ortb playback=1,2  c) Vpmute=1 & vpa=1, ortb playback=2  d) Vpmute=0 & vpa=0, ortb playback= (none selected) |
+| pwtplbk | Playback Method. Please refer [Playback Method](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#playback-method-pwtpblk) |
 | pwtdvry | Content delivery method i.e. 1 = Streaming, 2 = Progressive, 3 = Download |
 | pwtvpos | Ad position. Please refer [Ad position](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#ad-position-pwtvpos). |
 | pwtvapi | String with list of Integers e.g. "5,6,7". Please refer [API Framework](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#api-framework-pwtvapi)|
@@ -165,3 +165,13 @@ Below are the values are reffered from [oRTB document](https://www.iab.com/wp-co
 | 5 | MRAID-2 |
 | 6 | MRAID-3 |
 | 7 | VIEWABITY MEASUREMENT |
+
+### Playback Method (pwtpblk)
+| Value | Description |
+|----------|---------|
+| 1 | Initiates on Page Load with Sound On |
+| 2 | Initiates on Page Load with Sound Off by Default |
+| 3 | Initiates on Click with Sound On |
+| 4 | Initiates on Mouse-Over with Sound On |
+| 5 | Initiates on Entering Viewport with Sound On |
+| 6 | Initiates on Entering Viewport with Sound Off by Default |
