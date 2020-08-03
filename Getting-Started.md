@@ -24,7 +24,7 @@ Please work with your PubMatic contact to complete this step.
 1. Download source code using this repository. 
 2. Open the project in Android Studio and run the application.
 
-Note: You can reuse the [OpenWrap Module](https://git.pubmatic.com/PubMatic/android-openwrap-ima-sample/tree/development/SampleApp/openwrap) in your application from this source code. This module uses the [OpenWrap Video API](https://community.pubmatic.com/display/OP/OpenWrap+for+Video) to fetch video ads from the OpenWrap server.
+Note: You can reuse the [OpenWrap Module](https://github.com/PubMatic/android-openwrap-ima-sample/tree/development/SampleApp/openwrap) in your application from this source code. This module uses the [OpenWrap Video API](https://community.pubmatic.com/display/OP/OpenWrap+for+Video) to fetch video ads from the OpenWrap server.
 (TODO: Update the link with master's repo once this doc is published in github.)
 
 ## External dependency
@@ -32,7 +32,7 @@ Note: You can reuse the [OpenWrap Module](https://git.pubmatic.com/PubMatic/andr
 Below are the third-party libraries added in OpenWrap module:
 
 ### 1. Google Play Services for [Advertising ID](https://developers.google.com/android/reference/com/google/android/gms/ads/identifier/AdvertisingIdClient)
-[OpenWrap Module](https://git.pubmatic.com/PubMatic/android-openwrap-ima-sample/tree/development/SampleApp/openwrap) of this application has the below dependency of Google Play Services to get the Advertising Id and LMT state.
+[OpenWrap Module](https://github.com/PubMatic/android-openwrap-ima-sample/tree/development/SampleApp/openwrap) of this application has the below dependency of Google Play Services to get the Advertising Id and LMT state.
 
 i. Added on build.gradle.
 ```Java
@@ -62,7 +62,7 @@ dependencies {
 The following steps describe how the sample application has been integrated with OpenWrap Video and IMA SDK. 
 
 ### Step 1: Getting Bids from OpenWrap.
-This application uses various classes implemented in [OpenWrap Module](https://git.pubmatic.com/PubMatic/android-openwrap-ima-sample/tree/development/SampleApp/openwrap), which is used to fetch the video bids using [OpenWrap Video API](https://community.pubmatic.com/display/OP/OpenWrap+for+Video) and pass the bid targeting to IMA SDK to perform the auction and render the video ad. 
+This application uses various classes implemented in [OpenWrap Module](https://github.com/PubMatic/android-openwrap-ima-sample/tree/development/SampleApp/openwrap), which is used to fetch the video bids using [OpenWrap Video API](https://community.pubmatic.com/display/OP/OpenWrap+for+Video) and pass the bid targeting to IMA SDK to perform the auction and render the video ad. 
 
 Note: App inventory transparency is very important to buyers. **You must set the Google Play storeURL of your app before you request an ad.** The Store URL should be the URL where users can download your app from the Google Play Store. 
 
