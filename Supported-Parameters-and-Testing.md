@@ -1,5 +1,5 @@
 
-OpenWrap module provides various fields and methods to pass information such as demographics, custom key-value pairs, and privacy compliance related parameters like CCPA, GDPR, etc. The following sections provide the information required to pass additional parameters or configure settings.
+The OpenWrap module provides various fields and methods for passing information such as demographics, custom key-value pairs, and privacy compliance related parameters like CCPA, GDPR, etc. The following sections provide the information required to pass additional parameters or configure settings.
 
 ### Pass GDPR and GDPR consent
 The following code samples help ensure that your ads comply with the General Data Protection Regulation (GDPR). 
@@ -7,9 +7,9 @@ The following code samples help ensure that your ads comply with the General Dat
 // Indicates whether or not the ad request is GDPR (General Data Protection Regulation) compliant.
 POWConfiguration.getInstance().setEnableGDPR(<GDPR state>);
 ```
-The GDPR consent string indicates whether the user has granted consent to use their data, and how their data may be used, as obtained from the CMP partner or OpenRTB. Your app should base64-encode the consent string and make it URL-safe.
+The GDPR consent string indicates whether the user has granted consent to use their data and how their data may be used once it's obtained from the CMP partner or OpenRTB. Your app should base64-encode the consent string and make it URL-safe.
 ```
-// A valid Base64 encoded consent string. See, https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework
+// A valid Base64 encoded consent string. See https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework
 POWConfiguration.getInstance().setGdprConsent(<#Base64ConsentString#>);
 ```
 ### Set CCPA string
@@ -17,24 +17,23 @@ The CCPA string lets publishers comply with the [California Consumer Privacy Act
 ```
 POWConfiguration.getInstance().setCCPAString(<#CCPAString#>);
 ```
-### Manage Advertisement Identifier
-The Advertising Identifier (IDFA) lets your app receive targeted ads with higher relevancy for its users, and greater monetization for you. 
-The majority of the DSPs process only raw advertising IDs. As such, you'll achieve the best monetization by sending raw advertising IDs. If security requirements prohibit using the advertising ID in raw format, you can apply SHA1 or MD5 hashing to the advertising ID as shown in the following example. By default, it is sent in raw format.
+### Manage the Identifier for Advertisers
+The Identifier for Advertisers (IDFA) lets your app receive targeted ads with higher relevancy for its users and greater monetization for you. Most DSPs will process only raw advertising IDs. As such, you'll achieve the best monetization by sending raw advertising IDs. If security requirements prohibit using the advertising ID in raw format, you can apply SHA1 or MD5 hashing to the advertising ID, as shown in the following example. By default, it is sent in raw format.
 ```
 POWConfiguration.getInstance().setHashTypeForAdvertisingId(<HashType>);
 ```
 ### Pass app information
-Pass app details to OpenWrap as follows.
+Pass app details to OpenWrap as follows:
 
 ```diff
-- It is mandatory to pass a valid store URL, containing the app id of your app. See the samples below for details.
+- A valid store URL, containing the app ID of your app, must be passed. See the samples below for details.
 ```
 ```Java
 // Set application info
 
 POWApplicationInfo applicationInfo = new POWApplicationInfo(this);
 
-// If the site/app falls under multiple IAB categories, you can send categories separated by a comma.
+// If the site/app falls under multiple IAB categories, you can send the categories separated by a comma.
 applicationInfo.setCategories("IAB-1, IAB-2");
 
 // App Domain
@@ -46,11 +45,11 @@ applicationInfo.setPaid(true);
 // Required: A valid app Store URL for your Android app.
 applicationInfo.setStoreURL(<Your app's store URL>);
 
-// Set app info to be used for ad request.
+// Set app info to be used for the ad request
 POWConfiguration.getInstance().setAppInfo(applicationInfo);
 ```
 ### Set bid request timeout
-OpenWrap module's default timeout is 5 seconds for bid requests. Applicable only forbid requests from configured partners; not for IMA's requests.
+The OpenWrap module's default timeout is five seconds for bid requests. Applicable only for bid-requests from configured partners; not for IMA's requests.
 You can set a custom network timeout for OpenWrap requests.
 ```java
 // Create ad request
@@ -59,7 +58,7 @@ POWAdRequest adRequest = ...;
 adRequest.setNetworkTimeout(<#Timeout_in_seconds>);
 ```
 ### Pass bidder specific key-value pairs
-Pass the bidder specific custom parameters in the form of a JSONObject. The JSONObject should contain partner specific keywords in the format of { "<partner_name>": { "keywords": [ { "key" : "<key_name>", "value": <value>}, ... ] } }. 
+Pass the bidder-specific custom parameters in the form of a JSONObject. The JSONObject should contain partner-specific keywords, in the format of { "<partner_name>": { "keywords": [ { "key" : "<key_name>", "value": <value>}, ... ] } }. 
 Please check the example below:
 ```java
 // Create ad request
@@ -101,20 +100,20 @@ userInfo.setLocation(new POWLocation(<android.location.Location>));
 POWConfiguration.getInstance().setUserInfo(userInfo);
 ```
 ### Pass extra key-value pairs
-To pass extra key-value pairs in OpenWrap request. Please use the only keys mentioned in the below table and pass the values in String format.
+To pass extra key-value pairs in an OpenWrap request, use the keys in the following table and pass the values in string format.
 
 | Key name | Meaning |
 |----------|---------|
-| pwtplbk | Playback Method. Please refer [Playback Method](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#playback-method-pwtpblk) |
+| pwtplbk | Playback Method. Please refer [Playback Method](./Supported-Parameters-and-Testing#playback-method-pwtpblk) |
 | pwtdvry | Content delivery method i.e. 1 = Streaming, 2 = Progressive, 3 = Download |
-| pwtvpos | Ad position. Please refer [Ad position](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#ad-position-pwtvpos). |
-| pwtvapi | String with list of Integers e.g. "5,6,7". Please refer [API Framework](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing#api-framework-pwtvapi)|
+| pwtvpos | Ad position. Please refer [Ad position](./Supported-Parameters-and-Testing#ad-position-pwtvpos). |
+| pwtvapi | String with list of Integers e.g. "5,6,7". Please refer [API Framework](./Supported-Parameters-and-Testing#api-framework-pwtvapi)|
 | pwtgenre | Genre that best describes the content |
 | pwttitle | Content title | 
 
-Example for passing extra key-values to OpenWrap:
+Example of passing extra key-values to OpenWrap:
 ```java
-// The playback method is 2 i.e. Initiates on Page Load with Sound Off by Default, so "pwtplbk":2
+// The playback method is 2, in other words: Initiates on Page Load with Sound Off by Default, so "pwtplbk":2
 // Video ad position is fullscreen i.e. "pwtvpos":7
 Map customConfigKV = new HashMap();
 customConfigKV.put("pwtplbk", "2");
@@ -122,13 +121,13 @@ customConfigKV.put("pwtvpos", "7");
 POWConfiguration.getInstance().setCustomKeyValues(customConfigKV);
 ```
 ## Test and Debug
-Before releasing your ad-enabled app into the world, you must first test that your integration is working correctly, and debug as necessary. The following section will help you perform QA on your integration before going live
+Before releasing your ad-enabled app into the world, you must first test that your integration is working correctly and debug as necessary. The following section will help you perform QA on your integration before going live.
 ### Test profile with a staging version
-Use this call to set a test profile, versionId for an ad request. If you do not set a test profile versionId, then OpenWrap defaults to the live version of your profile.
+Use this call to set a test profile using versionId for an ad request. If you don't set a test profile versionId, then OpenWrap will default to the live version of your profile.
 ```java
 // Create ad request
 POWAdRequest adRequest = ...;
-// Set OpenWrap profile version Id
+// Set OpenWrap profile version ID
 adRequest.setVersionId(2);
 ```
 ### Debug OpenWrap network call
@@ -141,7 +140,7 @@ adRequest.setDebugEnable(true);
 ```
 
 ## Custom parameter values
-Below are the values are reffered from [oRTB document](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).
+The values below are from the [IAB OpenRTB Spec v2.5](https://www.iab.com/wp-content/uploads/2016/03/OpenRTB-API-Specification-Version-2-5-FINAL.pdf).
 
 ### Ad position (pwtvpos)
 | Value | Description |
