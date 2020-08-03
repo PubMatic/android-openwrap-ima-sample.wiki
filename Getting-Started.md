@@ -117,7 +117,7 @@ private String getGAMAdTagUrl() {
 }
 ```
 
-See [Supported Parameters](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) for details on passing user-specific, application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
+See [Supported Parameters and Testing](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) for details on passing user-specific, application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
 
 ### Step 2: Prepare GAM URL with OpenWrap bid targeting
 1. Once the OpenWrap bid is received in ```adsLoader.onAdReceived()``` callback method, get the targeting information from POWAdResponse object. 
