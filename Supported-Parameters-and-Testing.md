@@ -3,23 +3,23 @@ The OpenWrap module provides various fields and methods for passing information 
 
 ### Pass GDPR and GDPR consent
 The following code samples help ensure that your ads comply with the General Data Protection Regulation (GDPR). 
-```
+```java
 // Indicates whether or not the ad request is GDPR (General Data Protection Regulation) compliant.
 POWConfiguration.getInstance().setEnableGDPR(<GDPR state>);
 ```
 The GDPR consent string indicates whether the user has granted consent to use their data and how their data may be used once it's obtained from the CMP partner or OpenRTB. Your app should base64-encode the consent string and make it URL-safe.
-```
+```java
 // A valid Base64 encoded consent string. See https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework
 POWConfiguration.getInstance().setGdprConsent(<#Base64ConsentString#>);
 ```
 ### Set CCPA string
 The CCPA string lets publishers comply with the [California Consumer Privacy Act (CCPA)](https://www.iab.com/guidelines/ccpa-framework/).
-```
+```java
 POWConfiguration.getInstance().setCCPAString(<#CCPAString#>);
 ```
 ### Manage the Identifier for Advertisers
 The Identifier for Advertisers (IDFA) lets your app receive targeted ads with higher relevancy for its users and greater monetization for you. Most DSPs will process only raw advertising IDs. As such, you'll achieve the best monetization by sending raw advertising IDs. If security requirements prohibit using the advertising ID in raw format, you can apply SHA1 or MD5 hashing to the advertising ID, as shown in the following example. By default, it is sent in raw format.
-```
+```java
 POWConfiguration.getInstance().setHashTypeForAdvertisingId(<HashType>);
 ```
 ### Pass app information
