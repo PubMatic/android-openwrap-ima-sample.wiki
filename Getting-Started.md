@@ -152,4 +152,4 @@ adsLoader = new ImaAdsLoader(this.getApplicationContext(), Uri.parse(this.gamAds
 ```
 
 ## Supported Parameters and Testing
-See [Supported Parameters and Testing](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) for details on passing user-specific, application-specific parameters, CCPA, GDPR, etc. to OpenWrap.
+See [Supported Parameters and Testing](https://github.com/PubMatic/android-openwrap-ima-sample/wiki/Supported-Parameters-and-Testing) for details on passing user-specific, application-specific parameters, CCPA, GDPR, etc. to OpenWrap.   
